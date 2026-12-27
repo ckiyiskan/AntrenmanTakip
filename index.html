@@ -13,17 +13,18 @@ h1{font-size:24px}h2{font-size:18px;margin:0}
 .card{background:#fff;border-left:6px solid var(--c,#0aa9a9);border-radius:12px;padding:12px;margin:12px 0}
 .big{width:100%;margin:6px 0;font-weight:700}
 .go{background:#087f83;color:#fff}.red{color:#c22535}.blue{color:#1557c0}
-.row{display:grid;grid-template-columns:52px 1fr 1fr 52px 46px;gap:5px;margin:6px 0;align-items:center;font-size:13px}
+.row{display:grid;grid-template-columns:60px 1fr 1fr 46px;gap:5px;margin:6px 0;align-items:center;font-size:13px}
 .f{font-size:18px;font-weight:600;overflow:hidden}
 .ph{color:#8b9ca1;font-weight:400}.auto{color:#1557c0;background:#e8f0ff}
 .on{outline:3px solid #0aa9a9}.done{background:#c9f2cf}
 .skip h2{text-decoration:line-through;opacity:.5}
-small{color:#4b646c}.acts{display:flex;flex-wrap:wrap;gap:6px}
+small{color:#4b646c}.acts{display:flex;flex-wrap:wrap;gap:6px}#nav{flex-wrap:nowrap;padding:6px 0}#nav button{flex:auto;font-size:14px;padding:4px}
 textarea,.wide{width:100%}
 label{display:flex;justify-content:space-between;align-items:center;margin:6px 0}label .f{width:110px}
 #top{position:sticky;top:env(safe-area-inset-top);z-index:2;background:#f4f8f9}
 #timer{display:flex;gap:6px;align-items:center;background:#1557c0;color:#fff;padding:6px;border-radius:10px}
 #timer b{flex:1;font-size:24px}#timer button{color:#10242b}#timer.end{background:#c22535}
+#msg{position:fixed;inset:0;z-index:5;background:#0007;padding:25vh 20px}
 #kb,#dlg{position:fixed;left:0;right:0;bottom:0;z-index:3;background:#dfeaed;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 #kb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#kb button{min-height:50px;font-size:19px}
 #dlg{top:0;overflow:auto;padding-top:calc(12px + env(safe-area-inset-top))}
@@ -35,96 +36,107 @@ label{display:flex;justify-content:space-between;align-items:center;margin:6px 0
 // Ad|set|top+backoff|tekrar|back-off tekrar|RIR|dinlenme
 const P=[
 ['Pazartesi – Lower A','#0aa9a9','10-15 dk düz yürüyüş','Pendulum Squat|4|1|6-8|8-10|1 / 1-2|180;Bulgarian Split Squat|3|0|8-10||1-2|90;Leg Press|3|0|10-12||1-2|120;Leg Extension|3|0|12-15||Son set 0|75;Lying Leg Curl|3|0|10-12||1|90;Standing Calf Raise|3|1|8-10|12-15|1|90;Cable Crunch|4|0|12-15||1|60'],
-['Salı – Upper A','#1557c0','30 dk eğimli yürüyüş','Bench Press|4|1|6-8|8-10|1 / 1-2|180;Weighted Pull-up|4|1|6-8|8-10|1|150;Incline Dumbbell Press|3|0|8-10||1-2|120;Chest Supported Row|3|0|8-10||1|120;Cable Lateral Raise|4|0|12-15||Son set 0|75;Face Pull|3|0|15-20||1|75;EZ Bar Curl|3|0|10-12||1|75;Rope Pushdown|3|0|10-12||1|75'],
+['Salı – Upper A','#1557c0','30 dk eğimli yürüyüş','Bench Press|4|1|6-8|8-10|1 / 1-2|180;Lat Pulldown|4|1|6-8|8-10|1|150;Incline Dumbbell Press|3|0|8-10||1-2|120;Chest Supported Row|3|0|8-10||1|120;Cable Lateral Raise|4|0|12-15||Son set 0|75;Face Pull|3|0|15-20||1|75;EZ Bar Curl|3|0|10-12||1|75;Rope Pushdown|3|0|10-12||1|75'],
 ['Perşembe – Lower B','#3d9b4f','10-15 dk düz yürüyüş','Romanian Deadlift|4|1|6-8|8-10|1|180;Hack Squat|3|1|8|10|1|150;Seated Leg Curl|4|0|10-12||1|90;Walking Lunge|3|0|10-12 (her bacak)||1-2|90;Hip Thrust|3|0|8-10||1|120;Seated Calf Raise|3|1|10|12-15|1|90;Hanging Leg Raise|4|0|10-15||1|60'],
 ['Cuma – Upper B','#c22535','30 dk eğimli yürüyüş','Incline Bench Press|4|1|6-8|8-10|1|180;Barbell Row|4|1|6-8|8-10|1|150;Machine Chest Press|3|0|10-12||1|90;Neutral Grip Pulldown|3|0|10-12||1|90;Dumbbell/Cable Lateral Raise|4|0|12-15||Son set 0|75;Reverse Pec Deck|3|0|15||1|60;Incline Dumbbell Curl|3|0|10-12||1|75;Overhead Rope Extension|3|0|10-12||1|75']];
+const LIB="3/4 Sit-Up|Ab Crunch Machine|Ab Roller|Advanced Kettlebell Windmill|Air Bike|Alternate Hammer Curl|Alternate Heel Touchers|Alternate Incline Dumbbell Curl|Alternating Cable Shoulder Press|Alternating Deltoid Raise|Alternating Floor Press|Alternating Hang Clean|Alternating Hanging Knee Raises|Alternating Kettlebell Press|Alternating Kettlebell Row|Alternating Renegade Row|Anti-Gravity Press|Arnold Dumbbell Press|Around The Worlds|Atlas Stone Trainer|Atlas Stones|Axle Deadlift|Back Flyes - With Bands|Backward Drag|Balance Board|Ball Leg Curl|Band Assisted Pull-Up|Band Good Morning|Band Good Morning (Pull Through)|Band Hip Adductions|Band Pull Apart|Band Skull Crusher|Barbell Ab Rollout|Barbell Ab Rollout - On Knees|Barbell Bench Press - Medium Grip|Barbell Curl|Barbell Curls Lying Against An Incline|Barbell Deadlift|Barbell Full Squat|Barbell Glute Bridge|Barbell Guillotine Bench Press|Barbell Hack Squat|Barbell Hip Thrust|Barbell Incline Bench Press - Medium Grip|Barbell Incline Shoulder Raise|Barbell Lunge|Barbell Rear Delt Row|Barbell Rollout from Bench|Barbell Seated Calf Raise|Barbell Shoulder Press|Barbell Shrug|Barbell Shrug Behind The Back|Barbell Side Bend|Barbell Side Split Squat|Barbell Squat|Barbell Squat To A Bench|Barbell Step Ups|Barbell Walking Lunge|Battling Ropes|Bear Crawl Sled Drags|Bench Dips|Bench Press - Powerlifting|Bench Press - With Bands|Bench Press with Chains|Bent Over Barbell Row|Bent Over Dumbbell Rear Delt Raise With Head On Bench|Bent Over Low-Pulley Side Lateral|Bent Over One-Arm Long Bar Row|Bent Over Two-Arm Long Bar Row|Bent Over Two-Dumbbell Row|Bent Over Two-Dumbbell Row With Palms In|Bent Press|Bent-Arm Barbell Pullover|Bent-Arm Dumbbell Pullover|Bent-Knee Hip Raise|Board Press|Body Tricep Press|Body-Up|Bodyweight Flyes|Bodyweight Mid Row|Bodyweight Squat|Bodyweight Walking Lunge|Bosu Ball Cable Crunch With Side Bends|Bottoms Up|Bottoms-Up Clean From The Hang Position|Box Squat|Box Squat with Bands|Box Squat with Chains|Bradford/Rocky Presses|Butt Lift (Bridge)|Butt-Ups|Butterfly|Cable Chest Press|Cable Crossover|Cable Crunch|Cable Deadlifts|Cable Hammer Curls - Rope Attachment|Cable Hip Adduction|Cable Incline Pushdown|Cable Incline Triceps Extension|Cable Internal Rotation|Cable Iron Cross|Cable Judo Flip|Cable Lying Triceps Extension|Cable One Arm Tricep Extension|Cable Preacher Curl|Cable Rear Delt Fly|Cable Reverse Crunch|Cable Rope Overhead Triceps Extension|Cable Rope Rear-Delt Rows|Cable Russian Twists|Cable Seated Crunch|Cable Seated Lateral Raise|Cable Shoulder Press|Cable Shrugs|Cable Wrist Curl|Calf Press|Calf Press On The Leg Press Machine|Calf Raise On A Dumbbell|Calf Raises - With Bands|Calf-Machine Shoulder Shrug|Car Deadlift|Car Drivers|Chain Handle Extension|Chain Press|Chair Squat|Chin-Up|Circus Bell|Clean|Clean and Jerk|Clean and Press|Clean Deadlift|Clean from Blocks|Clean Pull|Clean Shrug|Clock Push-Up|Close-Grip Barbell Bench Press|Close-Grip Dumbbell Press|Close-Grip EZ Bar Curl|Close-Grip EZ-Bar Curl with Band|Close-Grip EZ-Bar Press|Close-Grip Front Lat Pulldown|Close-Grip Push-Up off of a Dumbbell|Close-Grip Standing Barbell Curl|Cocoons|Conan's Wheel|Concentration Curls|Cross Body Hammer Curl|Cross Over - With Bands|Cross-Body Crunch|Crucifix|Crunch - Hands Overhead|Crunch - Legs On Exercise Ball|Crunches|Cuban Press|Dead Bug|Deadlift with Bands|Deadlift with Chains|Decline Barbell Bench Press|Decline Close-Grip Bench To Skull Crusher|Decline Crunch|Decline Dumbbell Bench Press|Decline Dumbbell Flyes|Decline Dumbbell Triceps Extension|Decline EZ Bar Triceps Extension|Decline Oblique Crunch|Decline Push-Up|Decline Reverse Crunch|Decline Smith Press|Deficit Deadlift|Dip Machine|Dips - Chest Version|Dips - Triceps Version|Donkey Calf Raises|Double Kettlebell Alternating Hang Clean|Double Kettlebell Jerk|Double Kettlebell Push Press|Double Kettlebell Snatch|Double Kettlebell Windmill|Downward Facing Balance|Drag Curl|Dumbbell Alternate Bicep Curl|Dumbbell Bench Press|Dumbbell Bench Press with Neutral Grip|Dumbbell Bicep Curl|Dumbbell Clean|Dumbbell Floor Press|Dumbbell Flyes|Dumbbell Incline Row|Dumbbell Incline Shoulder Raise|Dumbbell Lunges|Dumbbell Lying One-Arm Rear Lateral Raise|Dumbbell Lying Pronation|Dumbbell Lying Rear Lateral Raise|Dumbbell Lying Supination|Dumbbell One-Arm Shoulder Press|Dumbbell One-Arm Triceps Extension|Dumbbell One-Arm Upright Row|Dumbbell Prone Incline Curl|Dumbbell Raise|Dumbbell Rear Lunge|Dumbbell Scaption|Dumbbell Seated One-Leg Calf Raise|Dumbbell Shoulder Press|Dumbbell Shrug|Dumbbell Side Bend|Dumbbell Squat|Dumbbell Squat To A Bench|Dumbbell Step Ups|Dumbbell Tricep Extension -Pronated Grip|Elbow to Knee|Elevated Back Lunge|Elevated Cable Rows|Exercise Ball Crunch|Exercise Ball Pull-In|Extended Range One-Arm Kettlebell Floor Press|External Rotation|External Rotation with Band|External Rotation with Cable|EZ-Bar Curl|EZ-Bar Skullcrusher|Face Pull|Farmer's Walk|Finger Curls|Flat Bench Cable Flyes|Flat Bench Leg Pull-In|Flat Bench Lying Leg Raise|Flexor Incline Dumbbell Curls|Floor Glute-Ham Raise|Floor Press|Floor Press with Chains|Flutter Kicks|Forward Drag with Press|Frankenstein Squat|Freehand Jump Squat|Frog Sit-Ups|Front Barbell Squat|Front Barbell Squat To A Bench|Front Cable Raise|Front Dumbbell Raise|Front Incline Dumbbell Raise|Front Plate Raise|Front Raise And Pullover|Front Squat (Clean Grip)|Front Squats With Two Kettlebells|Front Two-Dumbbell Raise|Full Range-Of-Motion Lat Pulldown|Gironda Sternum Chins|Glute Ham Raise|Glute Kickback|Goblet Squat|Good Morning|Good Morning off Pins|Gorilla Chin/Crunch|Hack Squat|Hammer Curls|Hammer Grip Incline DB Bench Press|Handstand Push-Ups|Hang Clean|Hang Clean - Below the Knees|Hang Snatch|Hang Snatch - Below Knees|Hanging Bar Good Morning|Hanging Leg Raise|Hanging Pike|Heaving Snatch Balance|High Cable Curls|Hip Extension with Bands|Hip Flexion with Band|Hip Lift with Band|Hyperextensions (Back Extensions)|Hyperextensions With No Hyperextension Bench|Incline Barbell Triceps Extension|Incline Bench Pull|Incline Cable Chest Press|Incline Cable Flye|Incline Dumbbell Bench With Palms Facing In|Incline Dumbbell Curl|Incline Dumbbell Flyes|Incline Dumbbell Flyes - With A Twist|Incline Dumbbell Press|Incline Hammer Curls|Incline Inner Biceps Curl|Incline Push-Up|Incline Push-Up Close-Grip|Incline Push-Up Medium|Incline Push-Up Reverse Grip|Incline Push-Up Wide|Internal Rotation with Band|Inverted Row|Inverted Row with Straps|Iron Cross|Isometric Neck Exercise - Front And Back|Isometric Neck Exercise - Sides|Isometric Wipers|Jackknife Sit-Up|Janda Sit-Up|Jefferson Squats|Jerk Balance|Jerk Dip Squat|JM Press|Keg Load|Kettlebell Arnold Press|Kettlebell Dead Clean|Kettlebell Figure 8|Kettlebell Halo|Kettlebell Halo with Overhead Extension|Kettlebell Hang Clean|Kettlebell One-Legged Deadlift|Kettlebell Overhead Triceps Extension|Kettlebell Pass Between The Legs|Kettlebell Pirate Ships|Kettlebell Pistol Squat|Kettlebell Seated Press|Kettlebell Seesaw Press|Kettlebell Sumo High Pull|Kettlebell Thruster|Kettlebell Turkish Get-Up (Lunge style)|Kettlebell Turkish Get-Up (Squat style)|Kettlebell Windmill|Kipping Muscle Up|Knee/Hip Raise On Parallel Bars|Kneeling Cable Crunch With Alternating Oblique Twists|Kneeling Cable Triceps Extension|Kneeling High Pulley Row|Kneeling Jump Squat|Kneeling Single-Arm High Pulley Row|Kneeling Squat|Landmine 180's|Landmine Linear Jammer|Lateral Raise - With Bands|Leg Extensions|Leg Lift|Leg Press|Leg Pull-In|Leg-Over Floor Press|Leverage Chest Press|Leverage Deadlift|Leverage Decline Chest Press|Leverage High Row|Leverage Incline Chest Press|Leverage Iso Row|Leverage Shoulder Press|Leverage Shrug|Log Lift|London Bridges|Low Cable Crossover|Low Cable Triceps Extension|Low Pulley Row To Neck|Lunge Pass Through|Lunge Sprint|Lying Cable Curl|Lying Cambered Barbell Row|Lying Close-Grip Bar Curl On High Pulley|Lying Close-Grip Barbell Triceps Extension Behind The Head|Lying Close-Grip Barbell Triceps Press To Chin|Lying Dumbbell Tricep Extension|Lying Face Down Plate Neck Resistance|Lying Face Up Plate Neck Resistance|Lying High Bench Barbell Curl|Lying Leg Curls|Lying Machine Squat|Lying One-Arm Lateral Raise|Lying Rear Delt Raise|Lying Supine Dumbbell Curl|Lying T-Bar Row|Lying Triceps Press|Machine Bench Press|Machine Bicep Curl|Machine Preacher Curls|Machine Shoulder (Military) Press|Machine Triceps Extension|Middle Back Shrug|Mixed Grip Chin|Monster Walk|Muscle Snatch|Muscle Up|Narrow Stance Hack Squats|Narrow Stance Leg Press|Narrow Stance Squats|Natural Glute Ham Raise|Neck Press|Oblique Crunches|Oblique Crunches - On The Floor|Olympic Squat|One Arm Chin-Up|One Arm Dumbbell Bench Press|One Arm Dumbbell Preacher Curl|One Arm Floor Press|One Arm Lat Pulldown|One Arm Pronated Dumbbell Triceps Extension|One Arm Supinated Dumbbell Triceps Extension|One Leg Barbell Squat|One-Arm Dumbbell Row|One-Arm Flat Bench Dumbbell Flye|One-Arm High-Pulley Cable Side Bends|One-Arm Incline Lateral Raise|One-Arm Kettlebell Clean|One-Arm Kettlebell Clean and Jerk|One-Arm Kettlebell Floor Press|One-Arm Kettlebell Jerk|One-Arm Kettlebell Military Press To The Side|One-Arm Kettlebell Para Press|One-Arm Kettlebell Push Press|One-Arm Kettlebell Row|One-Arm Kettlebell Snatch|One-Arm Kettlebell Split Jerk|One-Arm Kettlebell Split Snatch|One-Arm Kettlebell Swings|One-Arm Long Bar Row|One-Arm Medicine Ball Slam|One-Arm Open Palm Kettlebell Clean|One-Arm Overhead Kettlebell Squats|One-Arm Side Deadlift|One-Arm Side Laterals|One-Legged Cable Kickback|Open Palm Kettlebell Clean|Otis-Up|Overhead Cable Curl|Overhead Squat|Pallof Press|Pallof Press With Rotation|Palms-Down Dumbbell Wrist Curl Over A Bench|Palms-Down Wrist Curl Over A Bench|Palms-Up Barbell Wrist Curl Over A Bench|Palms-Up Dumbbell Wrist Curl Over A Bench|Parallel Bar Dip|Physioball Hip Bridge|Pin Presses|Plank|Plate Pinch|Plate Twist|Platform Hamstring Slides|Plie Dumbbell Squat|Plyo Kettlebell Pushups|Power Clean|Power Clean from Blocks|Power Jerk|Power Partials|Power Snatch|Power Snatch from Blocks|Power Stairs|Preacher Curl|Preacher Hammer Dumbbell Curl|Press Sit-Up|Prone Manual Hamstring|Pull Through|Pullups|Push Press|Push Press - Behind the Neck|Push Up to Side Plank|Push-Up Wide|Push-Ups - Close Triceps Position|Push-Ups With Feet Elevated|Push-Ups With Feet On An Exercise Ball|Pushups|Pushups (Close and Wide Hand Positions)|Rack Delivery|Rack Pull with Bands|Rack Pulls|Reverse Band Bench Press|Reverse Band Box Squat|Reverse Band Deadlift|Reverse Band Power Squat|Reverse Band Sumo Deadlift|Reverse Barbell Curl|Reverse Barbell Preacher Curls|Reverse Cable Curl|Reverse Crunch|Reverse Flyes|Reverse Flyes With External Rotation|Reverse Grip Bent-Over Rows|Reverse Grip Triceps Pushdown|Reverse Hyperextension|Reverse Machine Flyes|Reverse Plate Curls|Reverse Triceps Bench Press|Rickshaw Carry|Rickshaw Deadlift|Ring Dips|Rocking Standing Calf Raise|Rocky Pull-Ups/Pulldowns|Romanian Deadlift|Romanian Deadlift from Deficit|Rope Climb|Rope Crunch|Rope Straight-Arm Pulldown|Russian Twist|Sandbag Load|Scapular Pull-Up|Seated Band Hamstring Curl|Seated Barbell Military Press|Seated Barbell Twist|Seated Bent-Over One-Arm Dumbbell Triceps Extension|Seated Bent-Over Rear Delt Raise|Seated Bent-Over Two-Arm Dumbbell Triceps Extension|Seated Cable Rows|Seated Cable Shoulder Press|Seated Calf Raise|Seated Close-Grip Concentration Barbell Curl|Seated Dumbbell Curl|Seated Dumbbell Inner Biceps Curl|Seated Dumbbell Palms-Down Wrist Curl|Seated Dumbbell Palms-Up Wrist Curl|Seated Dumbbell Press|Seated Flat Bench Leg Pull-In|Seated Good Mornings|Seated Head Harness Neck Resistance|Seated Leg Curl|Seated Leg Tucks|Seated One-arm Cable Pulley Rows|Seated One-Arm Dumbbell Palms-Down Wrist Curl|Seated One-Arm Dumbbell Palms-Up Wrist Curl|Seated Palm-Up Barbell Wrist Curl|Seated Palms-Down Barbell Wrist Curl|Seated Side Lateral Raise|Seated Triceps Press|Seated Two-Arm Palms-Up Low-Pulley Wrist Curl|See-Saw Press (Alternating Side Press)|Shotgun Row|Shoulder Press - With Bands|Side Bridge|Side Jackknife|Side Lateral Raise|Side Laterals to Front Raise|Side To Side Chins|Single Dumbbell Raise|Single Leg Glute Bridge|Single-Arm Cable Crossover|Single-Arm Linear Jammer|Single-Arm Push-Up|Single-Leg High Box Squat|Single-Leg Leg Extension|Sit-Up|Sled Drag - Harness|Sled Overhead Backward Walk|Sled Overhead Triceps Extension|Sled Push|Sled Reverse Flye|Sled Row|Smith Incline Shoulder Raise|Smith Machine Behind the Back Shrug|Smith Machine Bench Press|Smith Machine Bent Over Row|Smith Machine Calf Raise|Smith Machine Close-Grip Bench Press|Smith Machine Decline Press|Smith Machine Hang Power Clean|Smith Machine Hip Raise|Smith Machine Incline Bench Press|Smith Machine Leg Press|Smith Machine One-Arm Upright Row|Smith Machine Overhead Shoulder Press|Smith Machine Pistol Squat|Smith Machine Reverse Calf Raises|Smith Machine Squat|Smith Machine Stiff-Legged Deadlift|Smith Machine Upright Row|Smith Single-Leg Split Squat|Snatch|Snatch Balance|Snatch Deadlift|Snatch from Blocks|Snatch Pull|Snatch Shrug|Speed Band Overhead Triceps|Speed Box Squat|Speed Squats|Spell Caster|Spider Crawl|Spider Curl|Split Clean|Split Jerk|Split Snatch|Split Squat with Dumbbells|Squat Jerk|Squat with Bands|Squat with Chains|Squat with Plate Movers|Squats - With Bands|Standing Alternating Dumbbell Press|Standing Barbell Calf Raise|Standing Barbell Press Behind Neck|Standing Bent-Over One-Arm Dumbbell Triceps Extension|Standing Bent-Over Two-Arm Dumbbell Triceps Extension|Standing Biceps Cable Curl|Standing Bradford Press|Standing Cable Chest Press|Standing Cable Lift|Standing Cable Wood Chop|Standing Calf Raises|Standing Concentration Curl|Standing Dumbbell Calf Raise|Standing Dumbbell Press|Standing Dumbbell Reverse Curl|Standing Dumbbell Straight-Arm Front Delt Raise Above Head|Standing Dumbbell Triceps Extension|Standing Dumbbell Upright Row|Standing Front Barbell Raise Over Head|Standing Inner-Biceps Curl|Standing Leg Curl|Standing Low-Pulley Deltoid Raise|Standing Low-Pulley One-Arm Triceps Extension|Standing Military Press|Standing Olympic Plate Hand Squeeze|Standing One-Arm Cable Curl|Standing One-Arm Dumbbell Curl Over Incline Bench|Standing One-Arm Dumbbell Triceps Extension|Standing Overhead Barbell Triceps Extension|Standing Palm-In One-Arm Dumbbell Press|Standing Palms-In Dumbbell Press|Standing Palms-Up Barbell Behind The Back Wrist Curl|Standing Rope Crunch|Standing Towel Triceps Extension|Step-up with Knee Raise|Stiff Leg Barbell Good Morning|Stiff-Legged Barbell Deadlift|Stiff-Legged Dumbbell Deadlift|Straight Bar Bench Mid Rows|Straight Raises on Incline Bench|Straight-Arm Dumbbell Pullover|Straight-Arm Pulldown|Sumo Deadlift|Sumo Deadlift with Bands|Sumo Deadlift with Chains|Suspended Fallout|Suspended Push-Up|Suspended Reverse Crunch|Suspended Row|Suspended Split Squat|Svend Press|T-Bar Row with Handle|Tate Press|Thigh Abductor|Thigh Adductor|Tire Flip|Trap Bar Deadlift|Tricep Dumbbell Kickback|Triceps Overhead Extension with Rope|Triceps Pushdown|Triceps Pushdown - Rope Attachment|Triceps Pushdown - V-Bar Attachment|Tuck Crunch|Two-Arm Dumbbell Preacher Curl|Two-Arm Kettlebell Clean|Two-Arm Kettlebell Jerk|Two-Arm Kettlebell Military Press|Two-Arm Kettlebell Row|Underhand Cable Pulldowns|Upright Barbell Row|Upright Cable Row|Upright Row - With Bands|V-Bar Pulldown|V-Bar Pullup|Weighted Ball Hyperextension|Weighted Ball Side Bend|Weighted Bench Dip|Weighted Crunches|Weighted Jump Squat|Weighted Pull Ups|Weighted Sissy Squat|Weighted Sit-Ups - With Bands|Weighted Squat|Wide Stance Barbell Squat|Wide Stance Stiff Legs|Wide-Grip Barbell Bench Press|Wide-Grip Decline Barbell Bench Press|Wide-Grip Decline Barbell Pullover|Wide-Grip Lat Pulldown|Wide-Grip Pulldown Behind The Neck|Wide-Grip Rear Pull-Up|Wide-Grip Standing Barbell Curl|Wrist Roller|Wrist Rotations with Straight Bar|Yoke Walk|Zercher Squats|Zottman Curl|Zottman Preacher Curl".split('|');
 const KEY='antrenman',$=s=>document.querySelector(s);
-let S={v:1,hist:[],cur:null,step:{},bw:'',t:0},view='home',act=null,fresh=true,locked=false,ac,open;
-try{const d=localStorage.getItem(KEY);if(d)S={...S,...JSON.parse(d)}}catch(e){locked=true;alert('Kayıt okunamadı. Verinin üzerine yazmamak için kaydetme kapatıldı.')}
-function save(){if(locked)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('KAYDEDİLEMEDİ! Yedek alın.')}}
+let S={v:1,hist:[],cur:null,step:{},meas:[],m:{},t:0},view='home',act=null,fresh=true,locked=false,ac,open;
+try{const d=localStorage.getItem(KEY);if(d)S={...S,...JSON.parse(d)}}catch(e){locked=true;setTimeout(()=>ask('Kayıt okunamadı. Verinin üzerine yazmamak için kaydetme kapatıldı.'))}
+function ask(msg,val,yesNo){return new Promise(res=>{
+ const d=document.createElement('div');d.id='msg';
+ d.innerHTML=`<div class="card"><p>${esc(msg)}</p>${val!=null?'<input class="wide" inputmode="decimal">':''}<div class="acts">${yesNo?'<button data-n>Vazgeç</button>':''}<button class="go" data-y>Tamam</button></div></div>`;
+ document.body.append(d);const i=d.querySelector('input');if(i)i.value=val;
+ d.onclick=e=>{const y=e.target.closest('[data-y]');if(!y&&!e.target.closest('[data-n]'))return;d.remove();res(y?(i?i.value:true):false)};
+})}
+const sure=m=>ask(m,null,true);
+function save(){if(locked)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){ask('KAYDEDİLEMEDİ! Yedek alın.')}}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=s=>parseFloat(String(s).replace(',','.'))||0,fmt=n=>String(+n.toFixed(2)).replace('.',',');
-const step=n=>S.step[n]||2.5,isBW=n=>/pull-?up/i.test(n),date=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'});
-const mins=c=>c.c.dur||String(Math.round((Date.now()-c.start)/60000));
+const step=()=>2.5,date=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'});
 const sets=n=>S.hist.flatMap(h=>h.ex.filter(e=>e.n==n).flatMap(e=>e.sets));
 const last=n=>S.hist.flatMap(h=>h.ex).find(e=>e.n==n&&e.sets.length);
 
-function start(i){
- if(S.cur&&!confirm('Yarım antrenman silinsin mi?'))return;
- S.cur={day:i,start:Date.now(),c:{},ex:P[i][3].split(';').map(x=>{const[n,c,tb,rep,rep2,rir,rest]=x.split('|');return{n,tb:+tb,rep,rep2,rir,rest:+rest,note:'',sets:Array.from({length:+c},()=>({w:'',r:'',rir:''}))}})};
+async function start(i){
+ if(S.cur&&!await sure('Yarım antrenman silinsin mi?'))return;
+ S.cur={day:i,start:Date.now(),c:{},ex:P[i][3].split(';').map(x=>{const[n,c,tb,rep,rep2,rir,rest]=x.split('|');return{n,tb:+tb,rep,rep2,rir,rest:+rest,note:'',sets:Array.from({length:+c},()=>({w:'',r:''}))}})};
  view='work';save();render();wake();
 }
 function field(k,v,ph,auto){return`<button class="f ${v?auto?'auto':'':'ph'} ${act==k?'on':''}" data-k="${k}">${esc(v||ph||'–')}</button>`}
 function card(e,i){
  const l=last(e.n),pr=sets(e.n).sort((a,b)=>num(b.w)-num(a.w)||num(b.r)-num(a.r))[0],t=l&&l.sets[0];
- const up=e.tb&&t&&num(t.r)>=num(e.rep.split('-').pop())&&(t.rir===''||num(t.rir)>=num(e.rir));
+ const up=e.tb&&t&&num(t.r)>=num(e.rep.split('-').pop());
  const b=(a,x,c='')=>`<button class="${c}" data-a="${a}" data-i="${i}">${x}</button>`;
  if(e.skip)return`<div class="card skip"><h2>${esc(e.n)}</h2>${b('skip','Geri al')}</div>`;
- return`<div class="card"><h2>${esc(e.n)}</h2><small>Tekrar ${e.rep}${e.rep2?' / '+e.rep2:''}, RIR ${e.rir}, ${e.rest} sn${/Dumbbell/.test(e.n)?', tek dumbbell kg':''}${pr?`<br><b class="blue">PR: ${esc(pr.w||0)} kg × ${esc(pr.r)}</b>`:''}${up?`<br><b class="red">+${fmt(step(e.n))} kg dene</b>`:''}</small>
- ${isBW(e.n)?`<label>Vücut ağırlığı (kg) ${field('bw',S.bw)}</label><small>Kilo alanı ek ağırlıktır.</small>`:''}
- <div class="row"><span>Set</span><span>Kilo</span><span>Tekrar</span><span>RIR</span></div>
- ${e.sets.map((s,j)=>{const p=l&&l.sets[j]||{};return`<div class="row"><span>${j+1} ${e.tb?j?'Back':'Top':''}</span>${field(i+'.'+j+'.w',s.w,p.w,s.auto)}${field(i+'.'+j+'.r',s.r,p.r)}${field(i+'.'+j+'.rir',s.rir,p.rir)}<button class="${s.done?'done':''}" data-a="ok" data-i="${i}" data-j="${j}" aria-label="Seti bitir">✓</button></div>`}).join('')}
- <div class="acts">${b('add','Set Ekle')}${b('del','Set Çıkar')}${b('swap','Hareketi Değiştir')}${b('skip','Hareketi Atla','red')}${b('step','Adım '+fmt(step(e.n))+' kg')}</div>
+ return`<div class="card"><h2>${esc(e.n)}</h2><small>Tekrar ${e.rep}${e.rep2?' / '+e.rep2:''}, hedef RIR ${e.rir}, ${e.rest} sn${/Dumbbell/.test(e.n)?', tek dumbbell kg':''}${pr?`<br><b class="blue">PR: ${esc(pr.w||0)} kg × ${esc(pr.r)}</b>`:''}${up?`<br><b class="red">+${fmt(step(e.n))} kg dene</b>`:''}</small>
+ <div class="row"><span>Set</span><span>Kilo</span><span>Tekrar</span><span></span></div>
+ ${e.sets.map((s,j)=>{const p=l&&l.sets[j]||{};return`<div class="row"><span>${j+1} ${e.tb?j?'Back':'Top':''}</span>${field(i+'.'+j+'.w',s.w,p.w,s.auto)}${field(i+'.'+j+'.r',s.r,p.r,s.rauto)}<button class="${s.done?'done':''}" data-a="ok" data-i="${i}" data-j="${j}" aria-label="Seti bitir">✓</button></div>`}).join('')}
+ <div class="acts">${b('add','Set Ekle')}${b('del','Set Çıkar')}${b('swap','Hareketi Değiştir')}${b('skip','Hareketi Atla','red')}</div>
  <textarea data-n="${i}" placeholder="Not">${esc(e.note)}</textarea></div>`;
 }
 function detail(h,i){return`<details class="card" style="--c:${P[h.day][1]}" data-h="${i}" ${open==i?'open':''}><summary>${date(h.start)}<br><b>${P[h.day][0]}</b></summary>
-${h.ex.map(e=>`<p><b>${esc(e.n)}</b>${e.skip?' (atlandı)':''}<br>${e.sets.map((s,j)=>`${j+1}) ${esc(s.w||0)} kg × ${esc(s.r)}${s.rir?' RIR '+esc(s.rir):''}`).join('<br>')||'–'}${e.note?'<br><small>'+esc(e.note)+'</small>':''}</p>`).join('')}
-<p>Kardiyo: ${esc(h.c.cardio||'–')} dk, eğim %${esc(h.c.incline||'–')}<br>Süre: ${esc(h.c.dur)} dk<br>Nabız ort/maks: ${esc(h.c.avg||'–')} / ${esc(h.c.max||'–')}</p>
+${h.ex.map(e=>`<p><b>${esc(e.n)}</b>${e.skip?' (atlandı)':''}<br>${e.sets.map((s,j)=>`${j+1}) ${esc(s.w||0)} kg × ${esc(s.r)}`).join('<br>')||'–'}${e.note?'<br><small>'+esc(e.note)+'</small>':''}</p>`).join('')}
+<p>Kardiyo: ${esc(h.c.cardio||'–')} dk, eğim %${esc(h.c.incline||'–')}<br>Süre: ${esc(h.c.dur||'–')} dk<br>Ortalama nabız: ${esc(h.c.avg||'–')}</p>
 <div class="acts"><button data-a="edit" data-i="${i}">Düzenle</button><button class="red" data-a="rm" data-i="${i}">Sil</button></div></details>`}
+const M=[['kol','Kol (cm)'],['bel','Bel (cm)'],['bacak','Bacak (cm)'],['kalf','Kalf (cm)'],['omuz','Omuz (cm)'],['gogus','Göğüs (cm)'],['kilo','Kilo (kg)']];
+function body(){return'<h1>Vücut Ölçüleri</h1><div class="card">'+M.map(([k,n])=>`<label>${n}${field('m.'+k,S.m[k])}</label>`).join('')+'<button class="big go" data-a="msave">Ölçüleri kaydet</button></div>'+S.meas.map((x,i)=>`<div class="card"><b>${date(x.t)}</b><p>${M.filter(([k])=>x[k]).map(([k,n])=>n+': '+esc(x[k])).join('<br>')}</p><button class="red" data-a="mrm" data-i="${i}">Sil</button></div>`).join('')}
 function render(){
  const c=S.cur;
- $('#nav').innerHTML=['home|Antrenman','hist|Geçmiş','set|Yedek'].map(x=>{const[v,n]=x.split('|');return`<button data-v="${v}" class="${view==v||(v=='home'&&view=='work')?'go':''}">${n}</button>`}).join('');
+ $('#nav').innerHTML=['home|Antrenman','hist|Geçmiş','body|Vücut Ölçüleri','set|Yedek'].map(x=>{const[v,n]=x.split('|');return`<button data-v="${v}" class="${view==v||(v=='home'&&view=='work')?'go':''}">${n}</button>`}).join('');
  let h='';
  if(view=='work'&&c){
-  h=`<h1>${P[c.day][0]}</h1><p>Süre: <b id="el"></b> <button data-a="exit">Kaydet ve Çık</button></p><div style="--c:${P[c.day][1]}">${c.ex.map(card).join('')}
-  <div class="card"><h2>Kardiyo ve Genel Özet</h2><small>Öneri: ${P[c.day][2]}</small>${[['cardio','Kardiyo (dk)'],['incline','Eğim (%)'],['dur','Toplam süre (dk)'],['avg','Ortalama nabız'],['max','Maksimum nabız']].map(([k,n])=>`<label>${n}${field('c.'+k,c.c[k],k=='dur'?mins(c):'')}</label>`).join('')}</div></div><button class="big go" data-a="finish">Antrenmanı Bitir ve Kaydet</button>`;
- }else if(view=='hist')h='<h1>Geçmiş</h1>'+(S.hist.map(detail).join('')||'<p>Henüz kayıt yok. İlk antrenmanını bitirince burada görünür.</p>');
+  const n=c.ex.length,pg=Math.min(c.page||0,n),nb=(d,t,off)=>`<button data-pg="${d}" ${off?'disabled style="opacity:.35"':''}>${t}</button>`;
+  h=`<h1>${P[c.day][0]}</h1><p><button data-a="exit">Kaydet ve Çık</button></p><div style="--c:${P[c.day][1]}"><div class="acts" style="justify-content:space-between;align-items:center">${nb(-1,'‹ Önceki',!pg)}<b>${pg<n?'Hareket '+(pg+1)+' / '+n:'Özet'}</b>${nb(1,'Sonraki ›',pg==n)}</div>${pg<n?card(c.ex[pg],pg):`<div class="card"><h2>Kardiyo ve Genel Özet</h2><small>Öneri: ${P[c.day][2]}</small>${[['cardio','Kardiyo (dk)'],['incline','Eğim (%)'],['dur','Toplam süre (dk)'],['avg','Ortalama nabız']].map(([k,n])=>`<label>${n}${field('c.'+k,c.c[k])}</label>`).join('')}</div><button class="big go" data-a="finish">Antrenmanı Bitir ve Kaydet</button>`}</div>`;
+ }else if(view=='body')h=body();
+ else if(view=='hist')h='<h1>Geçmiş</h1>'+(S.hist.map(detail).join('')||'<p>Henüz kayıt yok. İlk antrenmanını bitirince burada görünür.</p>');
  else if(view=='set')h='<h1>Yedek</h1><button class="big go" data-a="export">Yedeği dışa aktar</button><label class="btn">Geri yükle <input type="file" id="imp" accept=".json"></label>';
  else{const d=[1,2,4,5].indexOf(new Date().getDay());
   h='<h1>Antrenman seç</h1>'+(c?'<button class="big go" data-a="resume">Devam Et</button>':'')+P.map((p,i)=>`<button class="big card" style="--c:${p[1]}" data-a="start" data-i="${i}">${p[0]}${d==i?' (bugün)':''}</button>`).join('');}
  $('#app').innerHTML=h;tick();
 }
-function get(k){if(k=='bw')return[S,'bw'];const a=k.split('.');return a[0]=='c'?[S.cur.c,a[1]]:[S.cur.ex[a[0]].sets[a[1]],a[2]]}
+function get(k){const a=k.split('.');if(a[0]=='m')return[S.m,a[1]];return a[0]=='c'?[S.cur.c,a[1]]:[S.cur.ex[a[0]].sets[a[1]],a[2]]}
 function spread(e){
- const top=e.sets[0].w,st=step(e.n),bw=isBW(e.n)?num(S.bw):0;
+ const top=e.sets[0].w,st=step(e.n);
  e.sets.slice(1).forEach(s=>{if(s.done||(s.w&&!s.auto))return;
-  s.w=top===''?'':e.tb?fmt(Math.max(0,Math.round(((bw+num(top))*.9-bw)/st)*st)):top;s.auto=!!s.w});
+  s.w=top===''?'':e.tb?fmt(Math.max(0,Math.round(num(top)*.9/st)*st)):top;s.auto=!!s.w});
 }
+function spreadR(e,j){const v=e.sets[j].r;e.sets.slice(j+1).forEach(s=>{if(s.done||(s.r&&!s.rauto))return;s.r=v;s.rauto=!!v})}
 function put(v){
  const[o,p]=get(act);o[p]=v;
- const a=act.split('.');if(a[2]=='w'){o.auto=false;if(a[1]=='0')spread(S.cur.ex[a[0]])}
+ const a=act.split('.');if(a[2]=='r'){o.rauto=false;spreadR(S.cur.ex[a[0]],+a[1])}if(a[2]=='w'){o.auto=false;if(a[1]=='0')spread(S.cur.ex[a[0]])}
  save();render();
 }
 function select(k){
  act=k;fresh=true;const kb=$('#kb');kb.hidden=!k;document.body.classList.toggle('kb',!!k);
  if(k){document.activeElement.blur();const e=k.split('.');const st=fmt(k[0]>='0'&&k[0]<='9'?step(S.cur.ex[e[0]].n):2.5);
-  kb.innerHTML=['1','2','3','⌫','4','5','6','+'+st,'7','8','9','-'+st,',','0','Kapat','Sonraki'].map(x=>`<button data-key="${x}">${x}</button>`).join('')+'<button class="go" data-key="ok" style="grid-column:1/-1">✓ Seti bitir</button>';}
+  kb.innerHTML=['1','2','3','⌫','4','5','6','+'+st,'7','8','9','-'+st,',','0','Kapat','Sonraki'].map(x=>`<button data-key="${x}">${x}</button>`).join('')+(k[0]>='0'&&k[0]<='9'?'<button class="go" data-key="ok" style="grid-column:1/-1">✓ Seti bitir</button>':'');}
  render();if(k)$('.on')?.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function next(){
- const l=[...document.querySelectorAll('.f')].map(x=>x.dataset.k).filter(k=>!k.endsWith('rir'));
- let i=l.indexOf(act);if(act.endsWith('rir'))i=l.indexOf(act.slice(0,-3)+'r');
+ const l=[...document.querySelectorAll('.f')].map(x=>x.dataset.k);
+ const i=l.indexOf(act);
  select(l[i+1]||null);
 }
 function key(x){
  const[o,p]=get(act);let v=String(o[p]||'');
  if(x=='Kapat')return select(null);
  if(x=='Sonraki')return next();
- if(x=='ok'){const[i,j,f]=act.split('.');if(f&&ok(+i,+j,true))next();return}
+ if(x=='ok'){const[i,j,f]=act.split('.');if(f&&ok(+i,+j,true)===true)next();return}
  if(x=='⌫')v=v.slice(0,-1);
  else if(/^[+-]/.test(x)){const h=$('.on').textContent;v=fmt(Math.max(0,num(v||h)+(x[0]=='+'?1:-1)*num(x.slice(1))))}
  else{if(fresh)v='';if(x==','&&v.includes(','))return;if(v.length<6)v+=x}
  fresh=false;put(v);
 }
+function go(d){S.cur.page=Math.max(0,Math.min(S.cur.ex.length,(S.cur.page||0)+d));save();select(null);scrollTo(0,0)}
 function ok(i,j,only){
  const e=S.cur.ex[i],s=e.sets[j];
  if(s.done&&!only){s.done=false}
- else{if(!s.r||(!s.w&&!/Pull-up|Hanging/i.test(e.n))){alert('Kilo ve tekrar girin.');return false}
-  if(!s.done){s.done=true;s.auto=false;S.t=Date.now()+e.rest*1000}}
+ else{if(!s.r||(!s.w&&!/Pull-up|Hanging/i.test(e.n))){ask('Kilo ve tekrar girin.');return false}
+  if(!s.done){s.done=true;s.auto=s.rauto=false;S.t=Date.now()+e.rest*1000;
+   if(e.sets.every(x=>x.done)){go(1);return'adv'}}}
  save();render();return true;
 }
 function tick(){
- const c=S.cur,el=$('#el');if(el&&c)el.textContent=mins(c)+' dk';
  const b=$('#timer');b.hidden=!S.t;if(!S.t)return;
  const left=Math.ceil((S.t-Date.now())/1000);
  if(!b.firstChild)b.innerHTML='<b></b><button data-t="-15">-15sn</button><button data-t="15">+15sn</button><button data-t="0">Kapat / Atla</button>';
@@ -135,11 +147,13 @@ function tick(){
 function beep(){if(!ac)return;const o=ac.createOscillator();o.connect(ac.destination);o.frequency.value=880;o.start();o.stop(ac.currentTime+.6)}
 function wake(){if(S.cur)navigator.wakeLock?.request('screen').catch(()=>{})}
 function swap(i){
- const names=[...new Set([...P.flatMap(p=>p[3].split(';').map(x=>x.split('|')[0])),'Lat Pulldown',...S.hist.flatMap(h=>h.ex.map(e=>e.n))])];
+ const names=[...new Set([...P.flatMap(p=>p[3].split(';').map(x=>x.split('|')[0])),'Lat Pulldown',...S.hist.flatMap(h=>h.ex.map(e=>e.n)),...LIB])].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'}));
  const d=$('#dlg');d.hidden=false;
- d.innerHTML=`<input class="wide" id="nn" placeholder="Yeni hareket adı"><button class="big go" data-s="">Bu adı kullan</button><button class="big" data-s="x">Vazgeç</button>`+names.map(n=>`<button class="big" data-s="${esc(n)}">${esc(n)}</button>`).join('');
+ d.innerHTML=`<input class="wide" id="nn" placeholder="Ara veya yeni ad yaz" autocomplete="off"><button class="big go" data-s="">Bu adı kullan</button><button class="big" data-s="x">Vazgeç</button>`+names.map(n=>`<button class="big" data-s="${esc(n)}">${esc(n)}</button>`).join('');
+ d.scrollTop=0;
+ $('#nn').oninput=ev=>{const q=ev.target.value.trim().toLowerCase();d.querySelectorAll('[data-s]').forEach(b=>{const v=b.dataset.s;if(v&&v!='x')b.hidden=!v.toLowerCase().includes(q)})};
  d.onclick=ev=>{const b=ev.target.closest('[data-s]');if(!b)return;const n=b.dataset.s||$('#nn').value.trim();if(!n)return;
-  if(n!='x'){const e=S.cur.ex[i];e.n=n;e.sets=e.sets.map(()=>({w:'',r:'',rir:''}));save()}d.hidden=true;render()};
+  if(n!='x'){const e=S.cur.ex[i];e.n=n;e.sets=e.sets.map(()=>({w:'',r:''}));save()}d.hidden=true;render()};
 }
 async function backup(){
  const f=new File([JSON.stringify(S)],'antrenman-yedek.json',{type:'application/json'});
@@ -147,9 +161,10 @@ async function backup(){
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();
 }
 document.addEventListener('pointerdown',()=>{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()});
-document.addEventListener('click',ev=>{
+document.addEventListener('click',async ev=>{
  const b=ev.target.closest('button');if(!b)return;const d=b.dataset,i=+d.i,e=S.cur?.ex[i];
  if(d.k)return select(d.k);
+ if(d.pg)return go(+d.pg);
  if(d.key)return key(d.key);
  if(d.t){S.t=+d.t?Math.max(Date.now(),S.t)+d.t*1000:0;save();return tick()}
  if(d.v){view=d.v;return select(null)}
@@ -158,17 +173,18 @@ document.addEventListener('click',ev=>{
   case'resume':view='work';wake();break;
   case'exit':view='home';return select(null);
   case'ok':ok(i,+d.j);return;
-  case'add':e.sets.push({w:'',r:'',rir:''});spread(e);break;
-  case'del':if(e.sets.length>1&&(!e.sets.at(-1).done||confirm('Tamamlanan set silinsin mi?')))e.sets.pop();act=null;select(null);break;
-  case'skip':e.skip=!e.skip;select(null);break;
+  case'add':e.sets.push({w:'',r:''});spread(e);spreadR(e,Math.max(0,e.sets.length-2));break;
+  case'del':if(e.sets.length>1&&(!e.sets.at(-1).done||await sure('Tamamlanan set silinsin mi?')))e.sets.pop();act=null;select(null);break;
+  case'skip':e.skip=!e.skip;if(e.skip)return go(1);select(null);break;
   case'swap':select(null);return swap(i);
-  case'step':{const v=num(prompt('Yuvarlama adımı (kg)',fmt(step(e.n))));if(v>0){S.step[e.n]=v;spread(e)}break}
+  case'msave':if(!Object.values(S.m).some(Boolean))return ask('En az bir ölçü girin.');S.meas.unshift({t:Date.now(),...S.m});S.m={};act=null;select(null);break;
+  case'mrm':if(!await sure('Ölçü kaydı silinsin mi?'))return;S.meas.splice(i,1);break;
   case'export':return backup();
-  case'rm':if(!confirm('Kayıt silinsin mi?'))return;S.hist.splice(i,1);open=null;break;
-  case'edit':if(S.cur)return alert('Önce yarım antrenmanı bitirin.');S.cur=structuredClone(S.hist[i]);S.cur.edit=S.cur.start;view='work';break;
+  case'rm':if(!await sure('Kayıt silinsin mi?'))return;S.hist.splice(i,1);open=null;break;
+  case'edit':if(S.cur)return ask('Önce yarım antrenmanı bitirin.');S.cur=structuredClone(S.hist[i]);S.cur.edit=S.cur.start;view='work';break;
   case'finish':{const c=S.cur;
-   if(!confirm('Kaydedilsin mi? ✓ basılmayan setler kaydedilmez.'))return;
-   c.c.dur=mins(c);c.ex.forEach(x=>x.sets=x.sets.filter(s=>s.done));
+   if(!await sure('Kaydedilsin mi? ✓ basılmayan setler kaydedilmez.'))return;
+   c.ex.forEach(x=>x.sets=x.sets.filter(s=>s.done));
    S.hist=S.hist.filter(h=>h.start!==c.edit);delete c.edit;S.hist.push(c);S.hist.sort((a,b)=>b.start-a.start);
    S.cur=null;S.t=0;view='hist';open=null;act=null;select(null);break}
   default:return;
@@ -180,11 +196,11 @@ document.addEventListener('input',e=>{const i=e.target.dataset.n;if(i){S.cur.ex[
 document.addEventListener('change',async e=>{if(e.target.id!='imp')return;
  try{const d=JSON.parse(await e.target.files[0].text());
   if(d.v!==1||!Array.isArray(d.hist)||!d.hist.every(h=>P[h.day]&&Array.isArray(h.ex)&&h.c))throw 0;
-  if(confirm('Mevcut verilerin yerine yedek yüklensin mi?')){S=d;locked=false;save();view='hist';render()}
- }catch(x){alert('Geçerli bir yedek dosyası değil.')}});
+  if(await sure('Mevcut verilerin yerine yedek yüklensin mi?')){S={...S,meas:[],m:{},...d};locked=false;save();view='hist';render()}
+ }catch(x){ask('Geçerli bir yedek dosyası değil.')}});
 document.addEventListener('toggle',e=>{if(e.target.open)open=e.target.dataset.h},true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();tick()}});
 setInterval(tick,500);
-navigator.serviceWorker?.register('sw.js').catch(()=>{});
 render();
+try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(e){}
 </script></body></html>
